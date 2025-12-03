@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: url('https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+        
+        .login-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .bmw-logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+            background: #0066cc;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        
+        h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+            font-size: 14px;
+        }
+        
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e1e1;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .login-btn:hover {
+            background: #0052a3;
+        }
+        
+        .forgot-password {
+            margin-top: 20px;
+        }
+        
+        .forgot-password a {
+            color: #0066cc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        .forgot-password a:hover {
+            text-decoration: underline;
+        }
+        
+        .car-details {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1617788138017-80ad40651399?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            z-index: 10;
+        }
+        
+        .car-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1;
+        }
+        
+        .car-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            height: 100vh;
+            margin: 0;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .car-image {
+            width: 100%;
+            height: 60vh;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeInScale 1s ease-in-out;
+            transition: transform 0.3s ease;
+        }
+        
+        .car-image:hover {
+            transform: scale(1.05);
+        }
+        
+        @keyframes fadeInScale {
+            0% {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .car-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+            text-align: left;
+            flex: 1;
+        }
+        
+        .info-item {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #0066cc;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .info-value {
+            color: #666;
+            margin-top: 8px;
+            font-size: 18px;
+        }
+        
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-top: 30px;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: #c82333;
+        }
+        
+        .car-title {
+            color: #333;
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .car-nav {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .nav-btn {
+            padding: 8px 15px;
+            background: #0066cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .nav-btn.active { 
+            background: #004499;
+        }
+        
+        .nav-btn:hover {
+            background: #0052a3;
+        }
+        
+        .buy-btn {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            margin: 20px 10px;
+            transition: background 0.3s;
+        }
+        
+        .buy-btn:hover {
+            background: #218838;
+        }
+        
+        .button-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .logout-top {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s;
+            z-index: 10;
+        }
+        
+        .logout-top:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="bmw-logo">BMW</div>
+        <h2>Welcome Back</h2>
+        
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            
+            <button type="submit" class="login-btn">Sign In</button>
+        </form>
+        
+        <div class="forgot-password">
+            <a href="#">Forgot your password?</a>
+        </div>
+    </div>
+    
+    <div class="car-details" id="carDetails">
+        <div class="car-card">
+            <button class="logout-top" onclick="logout()">Logout</button>
+            
+            <div class="car-nav">
+                <button class="nav-btn active" onclick="showCar(0)">M4</button>
+                <button class="nav-btn" onclick="showCar(1)">X5</button>
+                <button class="nav-btn" onclick="showCar(2)">i8</button>
+                <button class="nav-btn" onclick="showCar(3)">M3</button>
+                <button class="nav-btn" onclick="showCar(4)">X7</button>
+            </div>
+            
+            <h2 class="car-title" id="carTitle">BMW M4 Competition</h2>
+            <img id="carImage" src="https://images.unsplash.com/photo-1617788138017-80ad40651399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="BMW M4" class="car-image">
+            
+            <div class="car-info" id="carInfo">
+                <div class="info-item">
+                    <div class="info-label">Model</div>
+                    <div class="info-value" id="model">M4 Competition Coupe</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Color</div>
+                    <div class="info-value" id="color">Alpine White Metallic</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Price</div>
+                    <div class="info-value" id="price">₹62,15,000</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Engine</div>
+                    <div class="info-value" id="engine">3.0L Twin-Turbo I6</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Horsepower</div>
+                    <div class="info-value" id="horsepower">503 HP</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">0-60 mph</div>
+                    <div class="info-value" id="acceleration">3.8 seconds</div>
+                </div>
+            </div>
+            
+            <div class="button-group">
+                <button class="buy-btn" onclick="buyCar()">Buy Now</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const cars = [
+            {
+                title: 'BMW M4 Competition',
+                image: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                model: 'M4 Competition Coupe',
+                color: 'Alpine White Metallic',
+                price: '₹62,15,000',
+                engine: '3.0L Twin-Turbo I6',
+                horsepower: '503 HP',
+                acceleration: '3.8 seconds'
+            },
+            {
+                title: 'BMW X5 M Competition',
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                model: 'X5 M Competition',
+                color: 'Storm Bay Metallic',
+                price: '₹90,65,000',
+                engine: '4.4L Twin-Turbo V8',
+                horsepower: '617 HP',
+                acceleration: '3.7 seconds'
+            },
+            {
+                title: 'BMW i8 Roadster',
+                image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                model: 'i8 Roadster Hybrid',
+                color: 'Sophisto Grey Metallic',
+                price: '₹1,36,85,000',
+                engine: '1.5L Turbo + Electric',
+                horsepower: '369 HP',
+                acceleration: '4.4 seconds'
+            },
+            {
+                title: 'BMW M3 Competition',
+                image: 'https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                model: 'M3 Competition Sedan',
+                color: 'Isle of Man Green Metallic',
+                price: '₹60,60,000',
+                engine: '3.0L Twin-Turbo I6',
+                horsepower: '503 HP',
+                acceleration: '3.9 seconds'
+            },
+            {
+                title: 'BMW X7 xDrive40i',
+                image: 'https://images.unsplash.com/photo-1563720223185-11003d516935?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80',
+                model: 'X7 xDrive40i',
+                color: 'Carbon Black Metallic',
+                price: '₹63,70,000',
+                engine: '3.0L Turbo I6',
+                horsepower: '335 HP',
+                acceleration: '6.1 seconds'
+            }
+        ];
+        
+        let currentCar = 0;
+        
+        function showCar(index) {
+            currentCar = index;
+            const car = cars[index];
+            const carImage = document.getElementById('carImage');
+            
+            carImage.style.animation = 'none';
+            carImage.offsetHeight;
+            carImage.style.animation = 'fadeInScale 1s ease-in-out';
+            
+            document.getElementById('carTitle').textContent = car.title;
+            carImage.src = car.image;
+            document.getElementById('model').textContent = car.model;
+            document.getElementById('color').textContent = car.color;
+            document.getElementById('price').textContent = car.price;
+            document.getElementById('engine').textContent = car.engine;
+            document.getElementById('horsepower').textContent = car.horsepower;
+            document.getElementById('acceleration').textContent = car.acceleration;
+            
+            document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+        }
+        
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            document.querySelector('.login-container').style.display = 'none';
+            document.getElementById('carDetails').style.display = 'flex';
+        });
+        
+        function buyCar() {
+            const car = cars[currentCar];
+            alert(`Thank you for purchasing the ${car.title}!\n\nPrice: ${car.price}\nModel: ${car.model}\n\nYour order has been placed successfully.`);
+        }
+        
+        function logout() {
+            document.querySelector('.login-container').style.display = 'block';
+            document.getElementById('carDetails').style.display = 'none';
+            document.getElementById('loginForm').reset();
+            showCar(0);
+        }
+    </script>
+</body>
+</html>
